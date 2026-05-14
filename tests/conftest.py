@@ -25,6 +25,7 @@ def _base_config():
             config_name="default",
             overrides=[
                 "zotero.user_id=000000",
+                "zotero.library_type=user",
                 "zotero.api_key=fake-zotero-key",
                 "zotero.include_path=null",
                 "zotero.ignore_path=null",
