@@ -61,6 +61,7 @@ Below are all the secrets you need to set. They are invisible to anyone includin
 | Key |Description | Example |
 | :---  | :---  | :--- |
 | ZOTERO_ID  | User ID of your Zotero account. **User ID is not your username, but a sequence of numbers**Get your ID from [here](https://www.zotero.org/settings/security). You can find it at the position shown in this [screenshot](https://github.com/TideDra/zotero-arxiv-daily/blob/main/assets/userid.png). | 12345678  |
+| ZOTERO_LIBRARY_TYPE | Zotero library type. Use `user` for personal libraries and `group` for group libraries. | user |
 | ZOTERO_KEY | An Zotero API key with read access. Get a key from [here](https://www.zotero.org/settings/security).  | AB5tZ877P2j7Sm2Mragq041H   |
 | SENDER | The email account of the SMTP server that sends you email. | abc@qq.com |
 | SENDER_PASSWORD | The password of the sender account. Note that it's not necessarily the password for logging in the e-mail client, but the authentication code for SMTP service. Ask your email provider for this.   | abcdefghijklmn |
@@ -75,6 +76,7 @@ Paste the following content into the value of `CUSTOM_CONFIG` variable:
 ```yaml
 zotero:
   user_id: ${oc.env:ZOTERO_ID}
+  library_type: ${oc.env:ZOTERO_LIBRARY_TYPE,user}
   api_key: ${oc.env:ZOTERO_KEY}
   include_path: null # Or e.g. ["2026/survey/**", "2026/reading-group/**"]
 
@@ -109,6 +111,7 @@ Here is the full configuration, `???` means the value must be filled in:
 ```yaml
 zotero:
   user_id: ??? # User ID of your Zotero account.
+  library_type: user # Zotero library type: "user" for personal libraries or "group" for group libraries.
   api_key: ??? # An Zotero API key with read access.
   include_path: null # A list of glob patterns marking the Zotero collections that should be included. Example: ["2026/survey/**", "2026/reading-group/**"]
 

@@ -108,12 +108,19 @@ def test_fetch_zotero_corpus(config, monkeypatch):
     from tests.canned_responses import make_stub_zotero_client
 
     stub_zot = make_stub_zotero_client()
-    monkeypatch.setattr("zotero_arxiv_daily.executor.zotero.Zotero", lambda *a, **kw: stub_zot)
+    zotero_args = {}
+
+    def make_zotero_client(*args, **kw):
+        zotero_args["args"] = args
+        return stub_zot
+
+    monkeypatch.setattr("zotero_arxiv_daily.executor.zotero.Zotero", make_zotero_client)
 
     executor = Executor.__new__(Executor)
     executor.config = config
     corpus = executor.fetch_zotero_corpus()
 
+    assert zotero_args["args"] == (config.zotero.user_id, config.zotero.library_type, config.zotero.api_key)
     assert len(corpus) == 2
     assert corpus[0].title == "Stub Paper 1"
     assert "survey/topic-a" in corpus[0].paths[0]
